@@ -2,6 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import {  getMe } from '@/lib/api/serverApi';
 import css from "./ProfilePage.module.css";
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Profile',
+  description: 'User Profile',
+};
 
 
 const Profile = async () => {
