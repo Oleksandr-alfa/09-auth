@@ -2,6 +2,6 @@
 import axios from "axios";
 
 export const nextServer = axios.create({
-  baseURL: 'http://localhost:3000/api',
+  baseURL: 'https://09-auth-black-kappa.vercel.app/api',
   withCredentials: true,
 });
