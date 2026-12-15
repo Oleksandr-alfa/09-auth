@@ -5,7 +5,7 @@ import css from "./ProfilePage.module.css";
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Profile || NoteHub',
+  title: 'Profile | NoteHub',
   description: 'User Profile',
 };
 
