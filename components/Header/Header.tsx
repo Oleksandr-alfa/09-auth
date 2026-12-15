@@ -1,5 +1,6 @@
 import css from '@/components/Header/Header.module.css';
 import Link from 'next/link';
+import AuthNavigation from '@/components/AuthNavigation/AuthNavigation';
 
 
 function Header() {
@@ -10,16 +11,19 @@ return (    <header className={css.header}>
       </Link>
       <nav aria-label="Main Navigation">
         <ul className={css.navigation}>
-          <li>
+          <li className={css.navigationItem}>
                 <Link
                     href="/" prefetch={false}>Home</Link>
           </li>
-          <li>
+          <li className={css.navigationItem}>
                 <Link
                     href="/notes/filter/all" prefetch={false}>Notes</Link>
-          </li>
-        </ul>
-      </nav>
+      </li>
+       <AuthNavigation />
+    </ul>
+    
+  </nav>
+ 
     </header>
 )
 }

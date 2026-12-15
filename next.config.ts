@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   // cacheComponents: true,
   // partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    remotePatterns: [
+      {hostname: "ac.goit.global"},
+    ],
+  },
 };
 
 export default nextConfig;
