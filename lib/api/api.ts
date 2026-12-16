@@ -1,8 +1,9 @@
 
 import axios from "axios";
-const baseUrl = process.env.NEXT_PUBLIC_API_URL;
+
+const rawBaseUrl = process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") ?? "";
 
 export const nextServer = axios.create({
-  baseURL: `${baseUrl}/api`,
+  baseURL: rawBaseUrl ? `${rawBaseUrl}/api` : "/api",
   withCredentials: true,
 });
