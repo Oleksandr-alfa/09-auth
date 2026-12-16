@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import NoteDetailsClient from './NoteDetails.client';
-import { fetchNoteById } from '@/lib/api/clientApi';
+import { fetchNoteById } from '@/lib/api/serverApi';
 import { QueryClient, HydrationBoundary, dehydrate} from '@tanstack/react-query';
 
 

@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
 import { parseSetCookie } from 'cookie';
-import { checkServerSession}from '@/lib/api/serverApi';
+import { checkServerSession } from '@/lib/api/serverApi';
 
-const privateRoutes = ['/profile'];
+const privateRoutes = ['/profile','/notes/filter', '/notes'];
 const publicRoutes = ['/sign-in', '/sign-up'];
 
 
@@ -15,7 +15,7 @@ export async function proxy(request: NextRequest) {
     const isPublicRoute = publicRoutes.some((route) => pathname.startsWith(route));
     
     const isPrivateRoute = privateRoutes.some((route) => pathname.startsWith(route));
-    // if (isPrivateRoute) {
+   
 
     if (!accessToken) {
 
@@ -31,10 +31,7 @@ export async function proxy(request: NextRequest) {
                         cookieStore.set(parsed.name, parsed.value, parsed);
                     }
                 }
-                // }
-                // }
-                // }
-                // }
+             
                 if (isPublicRoute) {
                     return NextResponse.redirect(new URL('/', request.nextUrl), {
                         headers: {
@@ -60,7 +57,7 @@ export async function proxy(request: NextRequest) {
             return NextResponse.redirect(new URL('/sign-in', request.url));
         }
     }
-    // }
+  
     if (isPublicRoute) {
         return NextResponse.redirect(new URL('/', request.url));
     }
@@ -69,5 +66,9 @@ export async function proxy(request: NextRequest) {
     }
 }
 export const config = {
-    matcher: ['/profile/:path*','/sign-in','/sign-up'],
+    matcher: ['/profile/:path*',
+        '/notes/filter/:path*',
+        '/notes/:path*',
+        '/sign-in',
+        '/sign-up'],
 };

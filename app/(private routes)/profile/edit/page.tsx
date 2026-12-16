@@ -72,7 +72,7 @@ const ProfileEditPage = () => {
                     <label htmlFor="username">Username:</label>
                     <input id="username"
                         type="text"
-                        name="input"
+                        name="username"
                         className={css.input}
                         ref={inputRef}
                        onChange={(e) => setDraftUsername(e.target.value)}

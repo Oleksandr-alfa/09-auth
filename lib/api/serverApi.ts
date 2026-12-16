@@ -19,12 +19,17 @@ export const fetchNotes = async (
       perPage: 12,
       tag,
     },
+    headers:
+      { Cookie: cookieStore.toString(), }
   });
   return data;
 };
 
 export const fetchNoteById = async (id: string): Promise<Note> => {
-  const res = await nextServer.get<Note>(`/${id}`);
+  const res = await nextServer.get<Note>(`/${id}`, {
+    headers:
+      { Cookie: cookieStore.toString(), }
+  });
   return res.data;
 };
 

@@ -61,7 +61,7 @@ export async function PATCH(request: Request, { params }: Props) {
     const { id } = await params;
     const body = await request.json();
 
-    const res = await api.patch(`/notes/:${id}`, body, {
+    const res = await api.patch(`/notes/${id}`, body, {
       headers: {
         Cookie: cookieStore.toString(),
       },
